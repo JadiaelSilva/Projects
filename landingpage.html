@@ -1,68 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biblioteca do Jadiael</title>
-  <link rel="stylesheet" href="landingpage.css">
-</head>
-<body>
-  <header class="cabecalho">
-    <span class="logo">📚 Biblioteca do Jadiael</span>
-    <nav>
-      <a href="#livros">Livros</a>
-      <section class="adicionar">
-  <h2>Adicionar livro</h2>
-  <form id="form-livro">
-    <input type="text" id="titulo" placeholder="Título do livro" required>
-    <input type="text" id="categoria" placeholder="Categoria" required>
-    <input type="text" id="idioma" placeholder="Idioma" required>
-    <button type="submit" class="botao">Adicionar</button>
-  </form>
-</section>
-      <a href="#sobre">Sobre</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Seu acervo, organizado de verdade</h1>
-      <p>Controle de livros, autores e editoras — do banco de dados à tela.</p>
-      <a class="botao" href="#livros">Ver livros em destaque</a>
-    </section>
-
-    <section id="livros" class="livros">
-      <h2>Livros em destaque</h2>
-      <input type="search" id="busca" placeholder="Buscar livro...">
-      <div class="grade">
-        <article class="card">
-          <h3>Word Avançado</h3>
-          <p>Categoria: Informática</p>
-          <p>Idioma: Português</p>
-        </article>
-        <article class="card">
-          <h3>Churrasco Filet</h3>
-          <p>Categoria: Culinária</p>
-          <p>Idioma: Francês</p>
-        </article>
-        <article class="card">
-          <h3>Em breve</h3>
-          <p>Novos títulos chegando ao acervo.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="sobre" class="sobre">
-      <h2>Sobre o projeto</h2>
-      <p>Projeto de estudos que une HTML, CSS, JavaScript e MySQL:
-      a página que você está vendo vai se conectar ao banco de dados
-      da biblioteca para listar os livros de verdade.</p>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <p>Feito por Jadiael — retomada dos estudos, 2026</p>
-  </footer>
-  <script src="landingpage.js"></script>
-</body>
-</html>
+<form id="form-livro">
+  <input type="text" id="titulo" placeholder="Título" required>
+  <select id="tipo">
+    <option>HQ</option>
+    <option>Livro de receita</option>
+    <option>Livro de estudo</option>
+    <option>Documentação</option>
+    <option>Outro</option>
+  </select>
+  <input type="text" id="categoria" placeholder="Categoria" required>
+  <input type="text" id="idioma" placeholder="Idioma" required>
+  <input type="url" id="link" placeholder="Link (opcional)">
+  <textarea id="anotacao" placeholder="Sua anotação (opcional)"></textarea>
+  <button type="submit" class="botao">Adicionar</button>
+</form>

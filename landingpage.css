@@ -107,3 +107,24 @@ body {
 }
 
 #form-livro button { border: none; cursor: pointer; }
+
+#form-livro select,
+#form-livro textarea {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 16px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.excluir {
+  margin-top: 12px;
+  background: none;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
