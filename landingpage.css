@@ -82,3 +82,28 @@ body {
   border-radius: 8px;
   font-size: 16px;
 }
+
+.adicionar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.adicionar h2 { margin-bottom: 20px; }
+
+#form-livro {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#form-livro input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 16px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#form-livro button { border: none; cursor: pointer; }
