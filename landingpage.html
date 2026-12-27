@@ -1,15 +1,60 @@
-<form id="form-livro">
-  <input type="text" id="titulo" placeholder="Título" required>
-  <select id="tipo">
-    <option>HQ</option>
-    <option>Livro de receita</option>
-    <option>Livro de estudo</option>
-    <option>Documentação</option>
-    <option>Outro</option>
-  </select>
-  <input type="text" id="categoria" placeholder="Categoria" required>
-  <input type="text" id="idioma" placeholder="Idioma" required>
-  <input type="url" id="link" placeholder="Link (opcional)">
-  <textarea id="anotacao" placeholder="Sua anotação (opcional)"></textarea>
-  <button type="submit" class="botao">Adicionar</button>
-</form>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca do Jadiael</title>
+  <link rel="stylesheet" href="landingpage.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <span class="logo">📚 Biblioteca do Jadiael</span>
+    <nav>
+      <a href="#livros">Livros</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Minha biblioteca pessoal</h1>
+    <p>HQs, receitas, estudos e documentações — tudo num lugar só.</p>
+    <a class="botao" href="#livros">Ver a coleção</a>
+  </section>
+
+  <section class="livros" id="livros">
+    <h2>Minha coleção</h2>
+    <input type="search" id="busca" placeholder="Buscar livro...">
+    <div class="grade"></div>
+  </section>
+
+  <section class="adicionar">
+    <h2>Adicionar à coleção</h2>
+    <form id="form-livro">
+      <input type="text" id="titulo" placeholder="Título" required>
+      <select id="tipo">
+        <option>HQ</option>
+        <option>Livro de receita</option>
+        <option>Livro de estudo</option>
+        <option>Documentação</option>
+        <option>Outro</option>
+      </select>
+      <input type="text" id="categoria" placeholder="Categoria" required>
+      <input type="text" id="idioma" placeholder="Idioma" required>
+      <input type="url" id="link" placeholder="Link (opcional)">
+      <textarea id="anotacao" placeholder="Sua anotação (opcional)"></textarea>
+      <button type="submit" class="botao">Adicionar</button>
+    </form>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <h2>Sobre o projeto</h2>
+    <p>Biblioteca pessoal em construção: hoje salva no navegador, amanhã no MySQL.</p>
+  </section>
+
+  <footer class="rodape">
+    <p>Feito por Jadiael — retomada dos estudos, 2026</p>
+  </footer>
+
+  <script src="landingpage.js"></script>
+</body>
+</html>

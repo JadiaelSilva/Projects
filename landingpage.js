@@ -3,7 +3,12 @@ const formulario = document.getElementById('form-livro');
 const grade = document.querySelector('.grade');
 
 // Carrega os livros salvos (ou começa com lista vazia)
-let livros = JSON.parse(localStorage.getItem('livros')) || [];
+let livros = [];
+try {
+  livros = JSON.parse(localStorage.getItem('livros')) || [];
+} catch (erro) {
+  livros = [];
+}
 
 function salvarLivros() {
   localStorage.setItem('livros', JSON.stringify(livros));
@@ -24,15 +29,6 @@ function desenharLivros() {
       <button class="excluir" data-indice="${indice}">Excluir</button>`;
     grade.appendChild(card);
   });
-  
-  livros.push({
-  titulo: document.getElementById('titulo').value,
-  tipo: document.getElementById('tipo').value,
-  categoria: document.getElementById('categoria').value,
-  idioma: document.getElementById('idioma').value,
-  link: document.getElementById('link').value,
-  anotacao: document.getElementById('anotacao').value
-});
 
   document.querySelectorAll('.excluir').forEach((botao) => {
     botao.addEventListener('click', () => {
@@ -48,8 +44,11 @@ formulario.addEventListener('submit', (evento) => {
 
   livros.push({
     titulo: document.getElementById('titulo').value,
+    tipo: document.getElementById('tipo').value,
     categoria: document.getElementById('categoria').value,
-    idioma: document.getElementById('idioma').value
+    idioma: document.getElementById('idioma').value,
+    link: document.getElementById('link').value,
+    anotacao: document.getElementById('anotacao').value
   });
 
   salvarLivros();
