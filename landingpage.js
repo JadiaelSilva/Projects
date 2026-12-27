@@ -1,7 +1,44 @@
 const campoBusca = document.getElementById('busca');
+const formulario = document.getElementById('form-livro');
+const grade = document.querySelector('.grade');
+
+// Carrega os livros salvos (ou começa com lista vazia)
+let livros = JSON.parse(localStorage.getItem('livros')) || [];
+
+function salvarLivros() {
+  localStorage.setItem('livros', JSON.stringify(livros));
+}
+
+function desenharLivros() {
+  grade.innerHTML = '';
+
+  livros.forEach((livro) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `<h3>${livro.titulo}</h3>
+      <p>Categoria: ${livro.categoria}</p>
+      <p>Idioma: ${livro.idioma}</p>`;
+    grade.appendChild(card);
+  });
+}
+
+formulario.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  livros.push({
+    titulo: document.getElementById('titulo').value,
+    categoria: document.getElementById('categoria').value,
+    idioma: document.getElementById('idioma').value
+  });
+
+  salvarLivros();
+  desenharLivros();
+  formulario.reset();
+});
 
 campoBusca.addEventListener('input', () => {
   const termo = campoBusca.value.toLowerCase();
+  const cards = document.querySelectorAll('.card');
 
   cards.forEach((card) => {
     const texto = card.textContent.toLowerCase();
@@ -9,26 +46,5 @@ campoBusca.addEventListener('input', () => {
   });
 });
 
-const formulario = document.getElementById('form-livro');
-const grade = document.querySelector('.grade');
-
-formulario.addEventListener('submit', (evento) => {
-  evento.preventDefault();
-
-  const titulo = document.getElementById('titulo').value;
-  const categoria = document.getElementById('categoria').value;
-  const idioma = document.getElementById('idioma').value;
-
-  const card = document.createElement('article');
-  card.className = 'card';
-  card.innerHTML = `<h3>${titulo}</h3>
-    <p>Categoria: ${categoria}</p>
-    <p>Idioma: ${idioma}</p>`;
-
-  grade.appendChild(card);
-  formulario.reset();
-  campoBusca.addEventListener('input', () => {
-  const termo = campoBusca.value.toLowerCase();
-  const cards = document.querySelectorAll('.card');
-});
-});
+// Desenha os livros salvos ao abrir a página
+desenharLivros();
